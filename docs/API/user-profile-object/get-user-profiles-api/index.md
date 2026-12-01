@@ -12,7 +12,7 @@ next:
 ---
 # Overview
 
-Use the Get User Profiles API to fetch detailed user profile information, profile properties, event summaries, and platform metadata. You can retrieve profiles by [event ](doc:get-user-profiles-api#get-user-profiles-by-events) using a cursor-based flow or by [user ID](doc:get-user-profiles-api#download-user-profiles-by-id). Use the same region-based URL across the entire workflow.
+Use the Get User Profiles API to fetch detailed user profile information, profile properties, event summaries, and platform metadata. You can retrieve profiles by [event ](doc:get-user-profiles-api#get-user-profiles-by-events)using a cursor-based flow or by [user ID](doc:get-user-profiles-api#download-user-profiles-by-id). Use the same region-based URL across the entire workflow.
 
 # Base URL
 
@@ -550,5 +550,3 @@ The following table lists the error codes returned by this API:
 | 200         | —     | Profile not found. The `record` field is `null`<br />This endpoint does not return HTTP 404 for missing profiles. | `{"status":"success","record":null}`         |
 | 503         | —     | Missing or invalid lookup parameter. No `guid`, `email`, or `identity` provided.                                  | `{"status":"fail","error":"...","code":503}` |
 | 503         | —     | EventStore temporarily unavailable. Retry with backoff.                                                           | `{"status":"fail","error":"...","code":503}` |
-
-<br />
