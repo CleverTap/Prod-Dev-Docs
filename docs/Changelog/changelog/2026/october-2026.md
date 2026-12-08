@@ -5,6 +5,55 @@ hidden: false
 metadata:
   robots: index
 ---
+# October 30
+
+## [iOS 7.9.1](https://github.com/CleverTap/clevertap-ios-sdk/blob/master/CHANGELOG.md#version-791-october-30-2026)
+
+### What's new
+
+- Added Xcode 27 and iOS 27 support. The SDK now builds with Xcode 27 and runs on iOS 27, tvOS 27 and watchOS 27.
+- Raised the minimum deployment targets to iOS 15.0, tvOS 15.0 and watchOS 9.0 (previously iOS 9.0, tvOS 9.0 and watchOS 2.0). Xcode 27 does not build targets below this range.
+- Added a CocoaPods sunset notice to the podspec and README.
+
+<Callout icon="far fa-circle-info" theme="info">
+  ### Note
+
+  - CocoaPods trunk becomes read-only on December 2, 2026. Add `source 'https://github.com/CleverTap/podspecs.git'` and `source 'https://cdn.cocoapods.org/'` to the top of your Podfile to keep receiving updates. Existing installs are unaffected.
+  - CocoaPods users may also need a `post_install` hook that raises every pod target to iOS 15, because dependencies such as `SDWebImage` carry their own lower minimums. See the [iOS 27 Support doc](https://github.com/CleverTap/clevertap-ios-sdk/blob/master/docs/iOS27Support.md) for migration steps.
+  - Apps built with the iOS 26 or 27 SDK must adopt the UIScene lifecycle. The sample apps (`ObjCStarter`, `SPMStarter`, `SwiftStarter`, `SwiftUIStarter`) now use it. The only CleverTap feature affected is deep link attribution through `openURL` swizzling. Push handling is unchanged.
+</Callout>
+
+### Bug Fixes
+
+- Fixed events raised after `onUserLogin` being queued again on every call and never sent.
+- Fixed a full-screen HTML In-App being centered inside the safe area, which pushed the web view up under the status bar.
+
+# October 28
+
+## [Unreal 1.4.0](https://github.com/CleverTap/clevertap-unreal-sdk/blob/dev/CHANGELOG.md#140---2026-10-28)
+
+### What's new
+
+- Upgraded the Android CleverTap SDK from 8.4.1 to 8.5.0.
+- Upgraded the iOS CleverTap SDK from 7.8.1 to 7.9.0.
+- Added `UCleverTapGameEvents`, typed gameplay event helpers that wrap `PushEventWithProperties`: `RecordResourceEvent`, `RecordLevelEvent`, `RecordGameEvent`, `RecordAdEvent` and `RecordErrorEvent`. They are sent as `GameEvent_Resource`, `GameEvent_Level`, `GameEvent_Design`, `GameEvent_Ad` and `GameEvent_Error`, and are callable from C++ and Blueprint (`CleverTap|Gaming`).
+- Added `UCleverTapGameEvents::RecordSubscriptionEvent()` for subscription lifecycle events (`TrialStarted`, `PaidConversion`, `Renewed`, `Cancelled`, `BillingFailed`, `Expired`, `Restored`, `Refunded`) with optional price, currency and period. They are sent as `GameEvent_Subscription`. Call it from your own store or IAP callbacks. An empty `ProductId` drops the event and logs a warning.
+- Added `SetLocale(Locale)` to override the locale CleverTap reports for the user (default: the device locale), for example `"fr_FR"`, so campaigns use the language the player picked in-game. Empty strings are ignored.
+
+<Callout icon="far fa-circle-info" theme="info">
+  ### Note
+
+  The game events are custom events. They count toward your custom event limit, and CleverTap doesn't treat them specially. `RecordSubscriptionEvent()` doesn't record revenue like a Charged event.
+
+  The native SDKs don't persist the `SetLocale` override. Call it at every launch with the saved language and again on each change.
+</Callout>
+
+### Bug Fixes
+
+#### Android
+
+- Fixed push templates not rendering with manual initialization. `PushTemplateNotificationHandler` was registered only when the Android build read `bAutoInitializeSharedInstance=True` from `DefaultEngine.ini`, so games that set it to `False` or left it out received rich template pushes as plain notifications. The handler is now always registered in `GameApplication.onCreate()`.
+
 # October 26
 
 ## [Web 3.1.1](https://github.com/CleverTap/clevertap-web-sdk/blob/master/CHANGELOG.md#311-26th-october-2026)
