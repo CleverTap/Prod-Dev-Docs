@@ -13,6 +13,15 @@ We are excited to share the November SDK changelog for our product!
   Click each SDK header to view the corresponding GitHub repository for release details.
 </Callout>
 
+# November 24
+
+## [Web 3.3.1](https://github.com/CleverTap/clevertap-web-sdk/blob/master/CHANGELOG.md#331-24th-november-2026)
+
+### What's New
+
+- Added server-side session support for Visual Editor (auth via signed handle; save/preview via LC APIs).
+- Added debug mode for qualified campaigns.
+
 # November 23
 
 ## [Native Display iOS 1.0.1](https://github.com/CleverTap/clevertap-native-ui-kit/releases/tag/1.0.1)
