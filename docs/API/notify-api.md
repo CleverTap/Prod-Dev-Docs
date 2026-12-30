@@ -1,31 +1,25 @@
 ---
 title: Notify API
 excerpt: >-
-  Learn how to send real-time, personalized transactional email campaigns to
-  users via the Notify API.
+  Learn how to send real-time, personalized transactional Email, SMS, WhatsApp,
+  and Push campaigns to users via the Notify API.
 deprecated: false
 hidden: true
 metadata:
-  title: ''
-  description: ''
   robots: index
-next:
-  description: ''
 ---
 # Overview
 
-The Notify API enables you to send a user real-time, personalized transactional messages through a predefined Notify setup created on the CleverTap dashboard. For more information about the feature and how to set up a notify campaign on the CleverTap dashboard, refer to [Notify User Guide for Email](https://docs.clevertap.com/docs/notify-email) and [Notify User Guide for SMS](https://docs.clevertap.com/docs/notify-sms).
+The Notify API enables you to send a user real-time, personalized transactional messages through a predefined Notify setup created on the CleverTap dashboard. For more information about the feature and how to set up a Notify campaign on the CleverTap dashboard, refer to [Notify User Guide](doc:notify-1).
 
 <Callout icon="📘" theme="info">
-  ### Private Beta
+  ### Public Beta
 
-  Notify is currently in Private Beta for the Email and SMS channels. The feature is currently available for the following providers:
+  Notify is currently in Public Beta for the Email, SMS, WhatsApp, and Push channels. The feature is currently available for the following providers:
 
-  - Email: SendGrid and Infobip (with the Advanced Email Add-on)
-
-  - SMS: Generic and Infobip (with the SMS Direct addon)
-
-  To enable this feature, contact your Customer Success Manager.
+  - **Email:** SendGrid and Infobip (with the Advanced Email Add-on)
+  - **SMS:&#x20;**&#x47;eneric and Infobip (with the SMS Direct Add-on)
+  - **WhatsApp:&#x20;**&#x44;irect (CleverTap BSP), Generic
 </Callout>
 
 # Base URL
@@ -36,7 +30,7 @@ Here is an example base URL from the account in the India region:
 
 # Region
 
-To identify the API endpoint for the region of your account, refer to [Region](doc:common-api-components#region).
+To identify the API endpoint for your account's region, refer to [Region](doc:common-api-components#region).
 
 # HTTP Method
 
@@ -56,18 +50,18 @@ To authenticate and process your Notify API request, you must include the follow
 
 The request body includes the following parameters:
 
-| Parameter                 | Type             | Required                                                                                                                                                                                                                                                               | Description                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| :------------------------ | :--------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `identity`                | string           | Yes, if `recipient` is not provided.                                                                                                                                                                                                                                   | Identity of the user profile to whom the message must be sent. Use this when the recipient is a known user in CleverTap.                                                                                                                                                                                                                                                                                                                                 |
-| `notifyId`                | string           | Yes                                                                                                                                                                                                                                                                    | Unique ID of the Notify setup configured on the CleverTap dashboard. For more information, refer to [Create Notify Campaign](https://staging.docs.user.clevertap.net/docs/notify#create-notify-campaign).                                                                                                                                                                                                                                                |
-| `recipient`               | object           | Yes. This parameter is mandatory if:<li> User profile does not exist in CleverTap </li> <li>`identity` information is missing for the user profile</li><li> You want to override the  existing `identity`.</li>                                                        | Object used to specify the recipient's email address or phone number directly.                                                                                                                                                                                                                                                                                                                                                                           |
-| `recipient.email`         | string           | Conditional. Required when sending to the Email channel without an identity, or to override the email address on the profile. If passed, this email address overrides the existing email address on the profile, and the Notify message is sent to this email address. | Email address of the recipient.                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `recipient.phone`         | string           | Conditional. Required when sending to the SMS channel without an identity, or to override the phone number on the profile. If passed, this phone number overrides the existing phone number on the profile, and the Notify message is sent to this phone number.       | Phone number of the recipient in E.164 format (for example, `+11234567890`).                                                                                                                                                                                                                                                                                                                                                                             |
-| `notifyFields`            | object           | Required only if the message contains personalization variables.                                                                                                                                                                                                       | Key-value pairs used to personalize the message content. Each key must match the variable names defined in the message template. Pass an empty object (`{}`) if the message does not include personalization.                                                                                                                                                                                                                                            |
-| `attachments`             | array of objects | No                                                                                                                                                                                                                                                                     | List of file attachments to include in the email. Max 1 attachment per request. Max file size: \~1 MB.                                                                                                                                                                                                                                                                                                                                                   |
-| `attachments.fileName`    | string           | Yes                                                                                                                                                                                                                                                                    | Name of the file including extension (for example, `invoice.pdf`). Max 255 characters.                                                                                                                                                                                                                                                                                                                                                                   |
-| `attachments.contentType` | string           | Yes                                                                                                                                                                                                                                                                    | MIME type of the file. It must match the file extension. <br />Supported file formats and MIME types	<ul><li>PDF - application/pdf</li><li>DOC - application/msword</li><li>DOCX - application/vnd.openxmlformats-officedocument.wordprocessingml.document</li><li>ICS - text/calendar</li><li>EML - message/rfc822</li><li>PNG - image/png</li><li>JPEG - image/jpeg</li><li>JPG - image/jpeg</li><li>MP4 -video/mp4</li><li>MP3 - audio/mpeg</li></ul> |
-| `attachments.data`        | string           | Yes                                                                                                                                                                                                                                                                    | Base64-encoded content of the file.                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Parameter                 | Type   | Required                                                                                                                                                                                                                                               | Description                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| :------------------------ | :----- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `identity`                | string | Yes, if `recipient` is not provided.                                                                                                                                                                                                                   | Identity of the user profile to whom the message must be sent. Use this when the recipient is a known user in CleverTap.                                                                                                                                                                                                                                                                                                                                 |
+| `notifyId`                | string | Yes                                                                                                                                                                                                                                                    | Unique ID of the Notify setup configured on the CleverTap dashboard. For more information, refer to [Create Notify Campaign](https://staging.docs.user.clevertap.net/docs/notify#create-notify-campaign).                                                                                                                                                                                                                                                |
+| `recipient`               | object | Yes. This parameter is mandatory if:<li> User profile does not exist in CleverTap </li> <li>`identity` information is missing for the user profile</li><li> You want to override the  existing `identity`.</li>                                        | Object used to specify the recipient's email address or phone number directly.                                                                                                                                                                                                                                                                                                                                                                           |
+| `recipient.email`         | string | Conditional. Required when sending to the Email channel without an identity, or to override the email address on the profile. If passed, this email address overrides the existing email address on the profile, and the Notify message is sent to it. | Email address of the recipient.                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `recipient.phone`         | string | Conditional. Required when sending to the SMS channel without an identity, or to override the phone number on the profile. If passed, this phone number overrides the existing phone number on the profile, and the Notify message is sent to it.      | Phone number of the recipient in E.164 format (for example, `+11234567890`).                                                                                                                                                                                                                                                                                                                                                                             |
+| `recipient.token `        | string | Conditional. Required when sending to the Push channel without an identity.                                                                                                                                                                            | Device token of the recipient. Pass `recipient.platform` with the token.                                                                                                                                                                                                                                                                                                                                                                                 |
+| `recipient.platform`      | string | Yes, if `recipient.token` is passed.                                                                                                                                                                                                                   | Platform of the device token. Allowed values: `android` and `ios`.                                                                                                                                                                                                                                                                                                                                                                                       |
+| `attachments.fileName`    | string | Yes                                                                                                                                                                                                                                                    | Name of the file including extension (for example, `invoice.pdf`). Max 255 characters.                                                                                                                                                                                                                                                                                                                                                                   |
+| `attachments.contentType` | string | Yes                                                                                                                                                                                                                                                    | MIME type of the file. It must match the file extension. <br />Supported file formats and MIME types	<ul><li>PDF - application/pdf</li><li>DOC - application/msword</li><li>DOCX - application/vnd.openxmlformats-officedocument.wordprocessingml.document</li><li>ICS - text/calendar</li><li>EML - message/rfc822</li><li>PNG - image/png</li><li>JPEG - image/jpeg</li><li>JPG - image/jpeg</li><li>MP4 -video/mp4</li><li>MP3 - audio/mpeg</li></ul> |
+| `attachments.data`        | string | Yes                                                                                                                                                                                                                                                    | Base64-encoded content of the file.                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 # User Identification and Attribution
 
@@ -141,9 +135,7 @@ The table below outlines how CleverTap handles message delivery based on differe
       <td>
         Sends an email or SMS to the email ID or phone number of the profile whose
 
-        `identity`
-
-        is present.
+        `identity `is present.
       </td>
 
       <td>
@@ -178,12 +170,23 @@ The table below outlines how CleverTap handles message delivery based on differe
   </tbody>
 </Table>
 
+## Send to Multiple Channels Simultaneously
+
+If the Notify campaign has multiple channels, a single API request sends the message to all active channels at once. You do not specify channels in the request. CleverTap reads the channels from the Notify campaign and sends through every channel that is not paused. For more information, refer [Simultaneous Channels.](doc:notify-1#simultaneous-channel-delivery)
+
+The following list describes how the request works for a simultaneous campaign:
+
+- Use the same endpoint and the same Notify ID for all channels.
+- The response returns one `requestId` for the request, not one for each channel.
+- Pass the contact details for all channels in a single `recipient `object. For example, pass `email` for the Email channel, `phone` for the SMS and WhatsApp channels, and `token` with platform for the Push channel.
+- CleverTap does not send through paused channels, even if the request includes the details for those channels.
+
 # Sample Request
 
-To trigger a Notify campaign via API, include the following parameters in your request body: user `identity` or `recipient` details, `notifyId`, and personalization data through `notifyFields`(optional).
+To trigger a Notify campaign via API, include the following parameters in your request body: user `identity` or `recipient` details, `notifyId`and personalization data through `notifyFields`(optional).
 When setting up a Notify campaign in the CleverTap dashboard, you can personalize messages using template variables (placeholders) such as `{{Notify.order_id}}`. The placeholders are dynamically replaced with user-specific values from the API payload. For more information, refer to [Create Notify Campaign](https://staging.docs.user.clevertap.net/docs/notify#create-notify-campaign).
 
-For example, to trigger an order confirmation, a Notify campaign for a specific user profile (with identity `123`) with the order ID, the API request may look like this:
+For example, to trigger an order confirmation, a Notify campaign for a specific user profile (with identity `123`) with the order ID, the sample request may look like this:
 
 ```curl Email - Without Attachment
 curl --location 'https://api.clevertap.com/v1/notify' \
@@ -220,7 +223,7 @@ curl --location 'https://api.clevertap.com/v1/notify' \
     ]
 }
 ```
-```text SMS
+```curl SMS
 curl --location 'https://api.clevertap.com/v1/notify' \
 --header 'Content-Type: application/json' \
 --header 'X-CleverTap-Account-Id: YOUR_ACCOUNT_ID' \
@@ -229,13 +232,108 @@ curl --location 'https://api.clevertap.com/v1/notify' \
     "identity": "123",
     "notifyId": "4d06dacc-b52a-4e72-9193-b58c78d5840f",
     "recipient": {
-        "phone": "+919876543210",
+        "phone": "+919324110111"
     },
     "notifyFields": {
         "order_id": "A1234"
     }
 }'
 ```
+```curl WhatsApp
+curl --location 'https://api.clevertap.com/v1/notify' \
+--header 'Content-Type: application/json' \
+--header 'X-CleverTap-Account-Id: YOUR_ACCOUNT_ID' \
+--header 'X-CleverTap-Passcode: YOUR_PASSCODE' \
+--data-raw '{
+    "identity": "123",
+    "notifyId": "4d06dacc-b52a-4e72-9193-b58c78d5840f",
+    "recipient": {
+        "phone": "+919876543210"
+    },
+    "notifyFields": {
+        "order_id": "A1234"
+    }
+}'
+```
+```curl Simultaneous Channels
+curl --location 'https://api.clevertap.com/v1/notify' \
+--header 'Content-Type: application/json' \
+--header 'X-CleverTap-Account-Id: YOUR_ACCOUNT_ID' \
+--header 'X-CleverTap-Passcode: YOUR_PASSCODE' \
+--data-raw '{
+    "identity": "user_123",
+    "notifyId": "4d06dacc-b52a-4e72-9193-b58c78d5840f",
+    "recipient": {
+        "email": "user@example.com",
+        "phone": "+919876543210"
+    },
+    "notifyFields": {
+        "order_id": "A1234",
+        "order_amount": 2499,
+        "products": [
+            {
+                "product_id": "P5678",
+                "product_name": "Running Shoes",
+                "quantity": 1,
+                "price": 1999
+            },
+            {
+                "product_id": "P9012",
+                "product_name": "Sports Cap",
+                "quantity": 2,
+                "price": 250
+            }
+        ]
+    }
+}'
+```
+```curl Nested Values
+curl --location 'https://api.clevertap.com/v1/notify' \
+--header 'Content-Type: application/json' \
+--header 'X-CleverTap-Account-Id: YOUR_ACCOUNT_ID' \
+--header 'X-CleverTap-Passcode: YOUR_PASSCODE' \
+--data-raw '{
+    "identity": "user_123",
+    "notifyId": "4d06dacc-b52a-4e72-9193-b58c78d5840f",
+    "recipient": {
+        "email": "user@example.com",
+        "phone": "+919876543210"
+    },
+    "notifyFields": {
+        "membership": {
+            "tier": "Gold",
+            "address": {
+                "city": "Mumbai",
+                "pin": "421301"
+            }
+        }
+    }
+}'
+```
+````curl Push
+```curl Push
+curl --location 'https://api.clevertap.com/v1/notify' \
+--header 'Content-Type: application/json' \
+--header 'X-CleverTap-Account-Id: YOUR_ACCOUNT_ID' \
+--header 'X-CleverTap-Passcode: YOUR_PASSCODE' \
+--data-raw '{
+    "notifyId": "4d06dacc-b52a-4e72-9193-b58c78d5840f",
+    "recipient": {
+        "token": "<device_token>",
+        "platform": "android"
+    },
+    "notifyFields": {
+        "order_id": "A1234"
+    }
+}'
+```
+````
+
+The `notifyFields` object in the sample uses the following formats:
+
+- Without an array: `order_id` and `order_amount` are single values. Each one replaces one variable in the message.
+- With an array: `products` is an array that holds one object for each product. Each object has its own `product_id`, `product_name`, `quantity`, and `price`.
+- With a nested object: `membership` is an object that holds other values, including a second object, `address`. Use a nested object to group related values.
 
 <Callout icon="📘" theme="info">
   ### Attachments - Requirements and Constraints
@@ -247,6 +345,28 @@ curl --location 'https://api.clevertap.com/v1/notify' \
   - Only 1 attachment is allowed per request.
   - Only supported when your Notify setup uses SendGrid or Infobip (with the Advanced Email Add-on) as the email provider.
   - Requires attachments to be enabled for your account. To enable this feature, contact your Customer Success Manager.
+</Callout>
+
+## Notify API Parameter Personalization
+
+Uses real-time values passed in the API request payload. Include a `notifyFields` object in the request body with the key-value pairs to inject into the message. The object can hold single values, nested objects, and arrays. For more information, refer to [Notify API](doc:notify-api).
+
+To reference a value in the message, use the `{{Notify.<key>}}` tag and the `default` filter. CleverTap uses the default value when the request does not include the key. Use a dot to move into a nested object, and an index in square brackets to select an item in an array. The index starts at 0.
+
+* **Single value**: For `"notifyFields": {"order_id": "A1234"}`, use `{{ Notify.order_id | default: "Order number not available" }}`.
+* **Array**: For the `products` sample, use the following tags to display the details of the first and second products:
+
+  ```
+  {{ Notify.products[0].product_name | default: "Product 1" }}
+  {{ Notify.products[0].price | default: "0" }}
+  {{ Notify.products[1].product_name | default: "Product 2" }}
+  ```
+* **Nested object**: For the `membership` sample, use `{{ Notify.membership.address.pin | default: "Pin not available" }}` to display the pin, and `{{ Notify.membership.tier | default: "Standard" }}` to display the tier.
+
+<Callout icon="📘" theme="info">
+  ### Note
+
+  Key names are case sensitive. Use the same key name and case in the tag that you use in the API request.
 </Callout>
 
 # Sample Response
@@ -283,3 +403,6 @@ In case of an error in the Notify delivery, the following error codes indicate t
 | 114        | 400              | `INVALID_ATTACHMENT_METADATA`             | The attachment metadata is invalid. `filename` and `contentType` are required, and `data` must be valid base64.                                                                                                                                | `{"status": "fail", "error": "Attachment filename and contentType are required, and data must be valid base64", "code": 114}`     |
 | 115        | 400              | `ATTACHMENT_SUPPORT_NOT_ENABLED`          | Attachments in Notify are not enabled for this account.                                                                                                                                                                                        | `{"status": "fail", "error": "Attachments in Notify is not enabled for this account", "code": 115}`                               |
 | 116        | 413              | `PAYLOAD_LENGTH_EXCEEDED_WITH_ATTACHMENT` | The payload size exceeds the permissible limit when an attachment is included. Ensure the attachment does not exceed 1 MB, and the total payload does not exceed 1.5 MB.                                                                       | `{"status": "fail", "error": "The payload length exceeds the permissible limit", "code": 116}`                                    |
+| 120        | 400              | `PLATFORM_MISSING`                        | The request includes `recipient.token` but not `recipient.platform`.                                                                                                                                                                           | `{"status": "fail", "error": "platform is missing", "code": 120}`                                                                 |
+| 121        | 400              | `PLATFORM_INVALID`                        | The value of `recipient.platform` is not `android` or `ios`.                                                                                                                                                                                   | `{"status": "fail", "error": "platform is invalid", "code": 121}`                                                                 |
+| 122        | 400              | `INVALID_TOKEN`                           | The token is not valid for the platform in the request. An Android token cannot contain spaces and can have up to 4,096 characters. An iOS token must be hexadecimal.                                                                          | `{"status": "fail", "error": "Invalid token for the given platform", "code": 122}`                                                |
