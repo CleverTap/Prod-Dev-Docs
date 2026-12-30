@@ -10,7 +10,7 @@ metadata:
 ---
 # Overview
 
-The Notify API enables you to send a user real-time, personalized transactional messages through a predefined Notify setup created on the CleverTap dashboard. For more information about the feature and how to set up a Notify campaign on the CleverTap dashboard, refer to [Notify User Guide](doc:notify-1).
+The Notify API enables you to send a user real-time, personalized transactional messages through a predefined Notify setup created on the CleverTap dashboard. For more information about the feature and how to set up a Notify campaign on the CleverTap dashboard, refer to [Notify User Guide](https://docs.clevertap.com/docs/notify).
 
 <Callout icon="📘" theme="info">
   ### Public Beta
