@@ -4,7 +4,7 @@ excerpt: >-
   Learn how to send real-time, personalized transactional Email, SMS, WhatsApp,
   and Push campaigns to users via the Notify API.
 deprecated: false
-hidden: true
+hidden: false
 metadata:
   robots: index
 ---
